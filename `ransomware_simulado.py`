@@ -1,0 +1,25 @@
+from cryptography.fernet import Fernet
+import os
+
+# 1. Gerar e salvar chave de teste
+chave = Fernet.generate_key()
+with open("chave_teste.key", "wb") as arq_chave:
+    arq_chave.write(chave)
+
+fernet = Fernet(chave)
+
+# 2. Criptografar o arquivo de teste
+caminho_arquivo = "pasta_teste/exemplo_teste.txt"
+with open(caminho_arquivo, "rb") as arquivo:
+    conteudo = arquivo.read()
+
+conteudo_cifrado = fernet.encrypt(conteudo)
+
+with open(caminho_arquivo, "wb") as arquivo:
+    arquivo.write(conteudo_cifrado)
+
+# 3. Gerar mensagem educativa de 'resgate'
+with open("pasta_teste/AVISO_LABORATORIO.txt", "w", encoding="utf-8") as aviso:
+    aviso.write("SIMULAÇÃO EDUCACIONAL: Seus arquivos de teste foram criptografados para fins de estudo. Em um cenário real, isso exigiria backups ou resposta a incidentes. A chave de reversão está no laboratório.")
+
+print("Cifragem concluída com sucesso na pasta_teste.")
